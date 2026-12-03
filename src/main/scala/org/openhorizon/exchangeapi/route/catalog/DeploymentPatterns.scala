@@ -32,7 +32,6 @@ trait DeploymentPatterns extends JacksonSupport with AuthenticationSupport {
   
   // ====== GET /catalog/patterns ================================
   @GET
-  @Path("patterns")
   @Operation(summary = "Returns patterns in the IBM catalog", description = "Returns public pattern definitions from orgs of the specified orgtype (default is IBM). Can be run by any user, node, or agbot.",
     parameters = Array(
       new Parameter(name = "orgtype", in = ParameterIn.QUERY, required = false, description = "Filter results to only include orgs with this org type. A common org type is 'IBM'.",

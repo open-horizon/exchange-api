@@ -21,6 +21,12 @@ object ApiUtils {
     Extraction.decompose(src)
   }
 
+  private val SPECIAL_CHARACTERS: Set[Char] = Set('!', '#', '~', '`', '@', '&', '^', '%', '*', ',', '?')
+
+  // Returns true if the input contains any of: ! # ~ ` @ & ^ % * , ?
+  def containsSpecialCharacters(input: String): Boolean =
+    input.exists(SPECIAL_CHARACTERS.contains)
+
   // Get the JVM arguments that were passed to it
   def getJvmArgs: util.List[String] = {
     val runtimeMXBean: RuntimeMXBean = ManagementFactory.getRuntimeMXBean

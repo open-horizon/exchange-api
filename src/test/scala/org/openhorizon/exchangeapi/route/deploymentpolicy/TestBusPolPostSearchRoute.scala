@@ -1013,4 +1013,12 @@ class TestBusPolPostSearchRoute extends AnyFunSuite with BeforeAndAfterAll with 
           }, TESTPAGINATION)
      }, TESTPOLICIES)
   }
+  
+  // The "?" is percent-encoded (%3F) so it is treated as part of the policy name, not the start of the query string.
+  test("POST /orgs/" + "TestPolicySearchPost" + "/business/policies/" + "pol?1" + "/search -- 400 Bad Request - policy name contains '?'") {
+    val response: HttpResponse[String] = Http(URL + "/business/policies/" + "pol%3F1" + "/search").postData(write(PostBusinessPolicySearchRequest(0L, None, None, Some("token")))).headers(CONTENT).headers(ACCEPT).headers(AGBOTAUTH).asString
+    info("code: " + response.code)
+    info("body: " + response.body)
+    assert(response.code === StatusCodes.BadRequest.intValue)
+  }
 }

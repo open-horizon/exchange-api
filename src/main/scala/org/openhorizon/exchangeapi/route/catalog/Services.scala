@@ -166,6 +166,7 @@ trait Services extends JacksonSupport with AuthenticationSupport {
           for {
             services <-
               ServicesTQ.filterIf(!identity.isSuperUser && !identity.isMultiTenantAgbot)(services => services.orgid === identity.organization || services.orgid === "IBM" || services.public)
+                        .filterIf(identity.isStandardUser)(services => (services.owner === identity.identifier) || (services.public))
                         .filterOpt(arch)((services, arch) => if (arch.contains('%')) services.arch like arch else services.arch === arch)
                         .filterOpt(cluster)((services, _) => services.clusterDeployment =!= "")
                         .filterOpt(device)((services, _) => services.deployment =!= "")

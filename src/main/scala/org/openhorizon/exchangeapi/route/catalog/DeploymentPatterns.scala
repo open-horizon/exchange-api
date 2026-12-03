@@ -134,6 +134,7 @@ trait DeploymentPatterns extends JacksonSupport with AuthenticationSupport {
           for {
             patterns: ((Rep[String], Rep[Option[String]], Rep[String], Rep[String], Rep[String], Rep[String], Rep[Boolean], Rep[String], Rep[String], Rep[String]), Rep[String]) <-
               PatternsTQ.filterOpt(organization)((deployment_patterns, organization) => if (organization.contains("%")) deployment_patterns.orgid like organization else deployment_patterns.orgid === organization)
+                        .filterIf(identity.isStandardUser)(deployment_patterns => (deployment_patterns.owner === identity.identifier) || (deployment_patterns.public))
                         .filterIf(identity.isOrgAdmin || identity.isStandardUser)(deployment_patterns => deployment_patterns.orgid === identity.organization || deployment_patterns.orgid === "IBM" || deployment_patterns.public)
                         .filterOpt(clusterNamespace)((deployment_patterns, clusterNamespace) => if (clusterNamespace.contains("%")) deployment_patterns.clusterNamespace like clusterNamespace else deployment_patterns.clusterNamespace === clusterNamespace)
                         .filterOpt(description)((deployment_patterns, description) => if (description.contains("%")) deployment_patterns.description like description else deployment_patterns.description === description)

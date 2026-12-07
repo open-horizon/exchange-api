@@ -1208,42 +1208,48 @@ class ServicesSuite extends AnyFunSuite with BeforeAndAfterAll {
 
   // Services with special characters in name should fail
   test("POST /orgs/"+orgid+"/services - add test(Svc tervice  -- test with ( character") {
-    val input = PostPutServiceRequest("test(Svc", Some("desc"), public = false, None, reqsvcurl, reqsvcversion, reqsvcarch, "single", None, None, Some(List(Map("name" -> "foo"))), Some("{\"services\":{}}"),Some("a"),None,None,None)
+    val testsvcurl = "test(Svc"
+    val input = PostPutServiceRequest("test(Svc", Some("desc"), public = false, None, testsvcurl, reqsvcversion, reqsvcarch, "single", None, None, Some(List(Map("name" -> "foo"))), Some("{\"services\":{}}"),Some("a"),None,None,None)
     val response = Http(URL+"/services").postData(write(input)).method("post").headers(CONTENT).headers(ACCEPT).headers(USERAUTH).asString
     info("code: "+response.code+", response.body: "+response.body)
     assert(response.code === StatusCodes.BadRequest.intValue)
   }
 
   test("POST /orgs/"+orgid+"/services - add test)Svc tervice  -- test with ) character") {
-    val input = PostPutServiceRequest("test)Svc", Some("desc"), public = false, None, reqsvcurl, reqsvcversion, reqsvcarch, "single", None, None, Some(List(Map("name" -> "foo"))), Some("{\"services\":{}}"),Some("a"),None,None,None)
+    val testsvcurl = "test)Svc"
+    val input = PostPutServiceRequest("test)Svc", Some("desc"), public = false, None, testsvcurl, reqsvcversion, reqsvcarch, "single", None, None, Some(List(Map("name" -> "foo"))), Some("{\"services\":{}}"),Some("a"),None,None,None)
     val response = Http(URL+"/services").postData(write(input)).method("post").headers(CONTENT).headers(ACCEPT).headers(USERAUTH).asString
     info("code: "+response.code+", response.body: "+response.body)
     assert(response.code === StatusCodes.BadRequest.intValue)
   }
 
   test("POST /orgs/"+orgid+"/services - add test+Svc tervice  -- test with + character") {
-    val input = PostPutServiceRequest("test+Svc", Some("desc"), public = false, None, reqsvcurl, reqsvcversion, reqsvcarch, "single", None, None, Some(List(Map("name" -> "foo"))), Some("{\"services\":{}}"),Some("a"),None,None,None)
+    val testsvcurl = "test+Svc"
+    val input = PostPutServiceRequest("test+Svc", Some("desc"), public = false, None, testsvcurl, reqsvcversion, reqsvcarch, "single", None, None, Some(List(Map("name" -> "foo"))), Some("{\"services\":{}}"),Some("a"),None,None,None)
     val response = Http(URL+"/services").postData(write(input)).method("post").headers(CONTENT).headers(ACCEPT).headers(USERAUTH).asString
     info("code: "+response.code+", response.body: "+response.body)
     assert(response.code === StatusCodes.BadRequest.intValue)
   }
 
   test("POST /orgs/"+orgid+"/services - add test=Svc tervice  -- test with = character") {
-    val input = PostPutServiceRequest("test=Svc", Some("desc"), public = false, None, reqsvcurl, reqsvcversion, reqsvcarch, "single", None, None, Some(List(Map("name" -> "foo"))), Some("{\"services\":{}}"),Some("a"),None,None,None)
+    val testsvcurl = "test=Svc"
+    val input = PostPutServiceRequest("test=Svc", Some("desc"), public = false, None, reqsvcurl, testsvcversion, reqsvcarch, "single", None, None, Some(List(Map("name" -> "foo"))), Some("{\"services\":{}}"),Some("a"),None,None,None)
     val response = Http(URL+"/services").postData(write(input)).method("post").headers(CONTENT).headers(ACCEPT).headers(USERAUTH).asString
     info("code: "+response.code+", response.body: "+response.body)
     assert(response.code === StatusCodes.BadRequest.intValue)
   }
 
   test("POST /orgs/"+orgid+"/services - add test/Svc tervice  -- test with / character") {
-    val input = PostPutServiceRequest("test/Svc", Some("desc"), public = false, None, reqsvcurl, reqsvcversion, reqsvcarch, "single", None, None, Some(List(Map("name" -> "foo"))), Some("{\"services\":{}}"),Some("a"),None,None,None)
+    val testsvcurl = "test/Svc"
+    val input = PostPutServiceRequest("test/Svc", Some("desc"), public = false, None, testsvcurl, reqsvcversion, reqsvcarch, "single", None, None, Some(List(Map("name" -> "foo"))), Some("{\"services\":{}}"),Some("a"),None,None,None)
     val response = Http(URL+"/services").postData(write(input)).method("post").headers(CONTENT).headers(ACCEPT).headers(USERAUTH).asString
     info("code: "+response.code+", response.body: "+response.body)
     assert(response.code === StatusCodes.BadRequest.intValue)
   }
 
   test("POST /orgs/"+orgid+"/services - add test\\Svc tervice  -- test with \\ character") {
-    val input = PostPutServiceRequest("test\\Svc", Some("desc"), public = false, None, reqsvcurl, reqsvcversion, reqsvcarch, "single", None, None, Some(List(Map("name" -> "foo"))), Some("{\"services\":{}}"),Some("a"),None,None,None)
+    val testsvcurl = "test\\Svc"
+    val input = PostPutServiceRequest("test\\Svc", Some("desc"), public = false, None, testsvcurl, reqsvcversion, reqsvcarch, "single", None, None, Some(List(Map("name" -> "foo"))), Some("{\"services\":{}}"),Some("a"),None,None,None)
     val response = Http(URL+"/services").postData(write(input)).method("post").headers(CONTENT).headers(ACCEPT).headers(USERAUTH).asString
     info("code: "+response.code+", response.body: "+response.body)
     assert(response.code === StatusCodes.BadRequest.intValue)

@@ -781,7 +781,7 @@ class BusinessSuite extends AnyFunSuite with BeforeAndAfterAll {
       BService(svcurl2, orgid2, svcarch2, List(BServiceVersions(svcversion2, None, None)), None, None),
       None, None, None ,None
     )
-    val response = Http(URL+"/business/policies/bus!pol).postData(write(input)).method("put").headers(CONTENT).headers(ACCEPT).headers(USER2AUTH).asString
+    val response = Http(URL+"/business/policies/bus!pol").postData(write(input)).method("put").headers(CONTENT).headers(ACCEPT).headers(USER2AUTH).asString
     info("code: "+response.code+", response.body: "+response.body)
     assert(response.code === StatusCodes.BadRequest.intValue)
   }
@@ -791,7 +791,7 @@ class BusinessSuite extends AnyFunSuite with BeforeAndAfterAll {
       BService(svcurl2, orgid2, svcarch2, List(BServiceVersions(svcversion2, None, None)), None, None),
       None, None, None ,None
     )
-    val response = Http(URL+"/business/policies/bus@pol).postData(write(input)).method("put").headers(CONTENT).headers(ACCEPT).headers(USER2AUTH).asString
+    val response = Http(URL+"/business/policies/bus@pol").postData(write(input)).method("put").headers(CONTENT).headers(ACCEPT).headers(USER2AUTH).asString
     info("code: "+response.code+", response.body: "+response.body)
     assert(response.code === StatusCodes.BadRequest.intValue)
   }
@@ -801,7 +801,7 @@ class BusinessSuite extends AnyFunSuite with BeforeAndAfterAll {
       BService(svcurl2, orgid2, svcarch2, List(BServiceVersions(svcversion2, None, None)), None, None),
       None, None, None ,None
     )
-    val response = Http(URL+"/business/policies/bus#pol).postData(write(input)).method("put").headers(CONTENT).headers(ACCEPT).headers(USER2AUTH).asString
+    val response = Http(URL+"/business/policies/bus#pol").postData(write(input)).method("put").headers(CONTENT).headers(ACCEPT).headers(USER2AUTH).asString
     info("code: "+response.code+", response.body: "+response.body)
     assert(response.code === StatusCodes.BadRequest.intValue)
   }
@@ -811,7 +811,7 @@ class BusinessSuite extends AnyFunSuite with BeforeAndAfterAll {
       BService(svcurl2, orgid2, svcarch2, List(BServiceVersions(svcversion2, None, None)), None, None),
       None, None, None ,None
     )
-    val response = Http(URL+"/business/policies/bus$pol).postData(write(input)).method("put").headers(CONTENT).headers(ACCEPT).headers(USER2AUTH).asString
+    val response = Http(URL+"/business/policies/bus$pol").postData(write(input)).method("put").headers(CONTENT).headers(ACCEPT).headers(USER2AUTH).asString
     info("code: "+response.code+", response.body: "+response.body)
     assert(response.code === StatusCodes.BadRequest.intValue)
   }

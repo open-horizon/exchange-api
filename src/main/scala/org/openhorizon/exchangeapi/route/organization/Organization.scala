@@ -17,7 +17,7 @@ import org.openhorizon.exchangeapi.table.node.NodesTQ
 import org.openhorizon.exchangeapi.table.organization.{Org, OrgLimits, OrgsTQ}
 import org.openhorizon.exchangeapi.table.resourcechange.{ResChangeCategory, ResChangeOperation, ResChangeResource, ResourceChange}
 import org.openhorizon.exchangeapi.table.user.UsersTQ
-import org.openhorizon.exchangeapi.utility.{ApiRespType, ApiResponse, ExchMsg, ExchangePosgtresErrorHandling}
+import org.openhorizon.exchangeapi.utility.{ApiRespType, ApiResponse, ApiUtils, ExchMsg, ExchangePosgtresErrorHandling}
 import org.openhorizon.exchangeapi.table.ExchangePostgresProfile.api._
 
 import java.time.Instant
@@ -183,7 +183,8 @@ trait Organization extends JacksonSupport with AuthenticationSupport {
     entity(as[PostPutOrgRequest]) {
       reqBody =>
         logger.debug(s"POST /orgs/$organization - ${identity.resource}:${identity.role}(${identity.identifier.getOrElse("")})(${identity.owner.getOrElse("")})")
-          validateWithMsg(reqBody.getAnyProblem(reqBody.limits.getOrElse(OrgLimits(0)).maxNodes)) {
+          validateWithMsg(if (ApiUtils.containsSpecialCharacters(organization)) Some(ExchMsg.translate("invalid.input.message", organization))
+                      else reqBody.getAnyProblem(reqBody.limits.getOrElse(OrgLimits(0)).maxNodes)) {
             
             val INSTANT: Instant = Instant.now()
             
@@ -256,7 +257,8 @@ trait Organization extends JacksonSupport with AuthenticationSupport {
       
       val INSTANT: Instant = Instant.now()
      
-      validateWithMsg(reqBody.getAnyProblem(reqBody.limits.getOrElse(OrgLimits(0)).maxNodes)) {
+      validateWithMsg(if (ApiUtils.containsSpecialCharacters(organization)) Some(ExchMsg.translate("invalid.input.message", organization))
+                      else reqBody.getAnyProblem(reqBody.limits.getOrElse(OrgLimits(0)).maxNodes)) {
         complete({
           db.run(reqBody.toOrgRow(organization).update.asTry.flatMap({
             case Success(n) =>
@@ -328,7 +330,8 @@ trait Organization extends JacksonSupport with AuthenticationSupport {
     {
       logger.debug(s"PATCH /orgs/$organization - ${identity.resource}:${identity.role}(${identity.identifier.getOrElse("")})(${identity.owner.getOrElse("")})")
       
-      validateWithMsg(reqBody.getAnyProblem(reqBody.limits.getOrElse(OrgLimits(0)).maxNodes)) {
+      validateWithMsg(if (ApiUtils.containsSpecialCharacters(organization)) Some(ExchMsg.translate("invalid.input.message", organization))
+                      else reqBody.getAnyProblem(reqBody.limits.getOrElse(OrgLimits(0)).maxNodes)) {
         
         val INSTANT: Instant = Instant.now()
         

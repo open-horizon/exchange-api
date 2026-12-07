@@ -776,6 +776,46 @@ class BusinessSuite extends AnyFunSuite with BeforeAndAfterAll {
     assert(response.code === StatusCodes.Created.intValue)
   }
   
+  test("POST /orgs/"+orgid+"/business/policies/bus!pol - add bus!pol Business Policy -- test with ! character") {
+    val input = PostPutBusinessPolicyRequest(businessPolicy2, None,
+      BService(svcurl2, orgid2, svcarch2, List(BServiceVersions(svcversion2, None, None)), None, None),
+      None, None, None ,None
+    )
+    val response = Http(URL+"/business/policies/bus!pol).postData(write(input)).method("put").headers(CONTENT).headers(ACCEPT).headers(USER2AUTH).asString
+    info("code: "+response.code+", response.body: "+response.body)
+    assert(response.code === StatusCodes.BadRequest.intValue)
+  }
+  
+  test("POST /orgs/"+orgid+"/business/policies/bus@pol - add bus!pol Business Policy -- test with @ character") {
+    val input = PostPutBusinessPolicyRequest(businessPolicy2, None,
+      BService(svcurl2, orgid2, svcarch2, List(BServiceVersions(svcversion2, None, None)), None, None),
+      None, None, None ,None
+    )
+    val response = Http(URL+"/business/policies/bus@pol).postData(write(input)).method("put").headers(CONTENT).headers(ACCEPT).headers(USER2AUTH).asString
+    info("code: "+response.code+", response.body: "+response.body)
+    assert(response.code === StatusCodes.BadRequest.intValue)
+  }
+  
+  test("POST /orgs/"+orgid+"/business/policies/bus#pol - add bus!pol Business Policy -- test with # character") {
+    val input = PostPutBusinessPolicyRequest(businessPolicy2, None,
+      BService(svcurl2, orgid2, svcarch2, List(BServiceVersions(svcversion2, None, None)), None, None),
+      None, None, None ,None
+    )
+    val response = Http(URL+"/business/policies/bus#pol).postData(write(input)).method("put").headers(CONTENT).headers(ACCEPT).headers(USER2AUTH).asString
+    info("code: "+response.code+", response.body: "+response.body)
+    assert(response.code === StatusCodes.BadRequest.intValue)
+  }
+  
+  test("POST /orgs/"+orgid+"/business/policies/bus$pol - add bus$pol Business Policy -- test with $ character") {
+    val input = PostPutBusinessPolicyRequest(businessPolicy2, None,
+      BService(svcurl2, orgid2, svcarch2, List(BServiceVersions(svcversion2, None, None)), None, None),
+      None, None, None ,None
+    )
+    val response = Http(URL+"/business/policies/bus$pol).postData(write(input)).method("put").headers(CONTENT).headers(ACCEPT).headers(USER2AUTH).asString
+    info("code: "+response.code+", response.body: "+response.body)
+    assert(response.code === StatusCodes.BadRequest.intValue)
+  }
+  
   test("POST /orgs/"+orgid+"/business/policies/buspol - add buspol Business Policy -- test the bad request body") {
     val input = """{
                       "label":"buspol",

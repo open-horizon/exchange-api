@@ -365,7 +365,8 @@ trait DeploymentPolicy extends JacksonSupport with AuthenticationSupport {
           Future { logger.debug(s"PATCH /orgs/$organization/deployment/policies/$deploymentPolicy - ${identity.resource}:${identity.role}(${identity.identifier.getOrElse("")})(${identity.owner.getOrElse("")})") }
           Future { logger.debug(s"PATCH /orgs/$organization/deployment/policies/$deploymentPolicy - ${identity.resource}:${identity.role}(${identity.identifier.getOrElse("")})(${identity.owner.getOrElse("")}) - \nRequest ${writePretty(reqBody)}") }
           
-          validateWithMsg(reqBody.getAnyProblem) {
+          validateWithMsg(if (ApiUtils.containsSpecialCharacters(deploymentPolicy)) Some(ExchMsg.translate("invalid.input.message", deploymentPolicy))
+                      else reqBody.getAnyProblem) {
             
             val INSTANT: Instant = Instant.now()
             
@@ -559,12 +560,10 @@ trait DeploymentPolicy extends JacksonSupport with AuthenticationSupport {
           implicit val formats: Formats = DefaultFormats
           Future { logger.debug(s"POST /orgs/${organization}/deployment/policies/${deploymentPolicy} - ${identity.resource}:${identity.role}(${identity.identifier.getOrElse("")})(${identity.owner.getOrElse("")})") }
           Future { logger.debug(s"POST /orgs/${organization}/deployment/policies/${deploymentPolicy} - ${identity.resource}:${identity.role}(${identity.identifier.getOrElse("")})(${identity.owner.getOrElse("")}) - \nRequest: ${writePretty(reqBody)}") }
-     
-      /* 
+
+
       validateWithMsg(if (ApiUtils.containsSpecialCharacters(deploymentPolicy)) Some(ExchMsg.translate("invalid.input.message", deploymentPolicy))
                       else reqBody.getAnyProblem) {
-      */ 
-      validateWithMsg(reqBody.getAnyProblem) {
         
         val INSTANT: Instant = Instant.now()
         
@@ -737,7 +736,8 @@ trait DeploymentPolicy extends JacksonSupport with AuthenticationSupport {
           Future { logger.debug(s"PUT /orgs/${organization}/deployment/policies/${deploymentPolicy} - ${identity.resource}:${identity.role}(${identity.identifier.getOrElse("")})(${identity.owner.getOrElse("")})") }
           Future { logger.debug(s"PUT /orgs/${organization}/deployment/policies/${deploymentPolicy} - ${identity.resource}:${identity.role}(${identity.identifier.getOrElse("")})(${identity.owner.getOrElse("")}) - \nRequest ${writePretty(reqBody)}") }
           
-          validateWithMsg(reqBody.getAnyProblem) {
+          validateWithMsg(if (ApiUtils.containsSpecialCharacters(deploymentPolicy)) Some(ExchMsg.translate("invalid.input.message", deploymentPolicy))
+                      else reqBody.getAnyProblem) {
             
             val INSTANT: Instant = Instant.now()
             

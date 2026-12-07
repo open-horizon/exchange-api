@@ -20,7 +20,7 @@ import org.openhorizon.exchangeapi.table.managementpolicy
 import org.openhorizon.exchangeapi.table.managementpolicy.{ManagementPoliciesTQ, ManagementPolicyRow, ManagementPolicy => MgmtPolicy}
 import org.openhorizon.exchangeapi.table.resourcechange.{ResChangeCategory, ResChangeOperation, ResChangeResource, ResourceChange}
 import org.openhorizon.exchangeapi.table.user.UsersTQ
-import org.openhorizon.exchangeapi.utility.{ApiRespType, ApiResponse, Configuration, ExchMsg, ExchangePosgtresErrorHandling}
+import org.openhorizon.exchangeapi.utility.{ApiRespType, ApiUtils, ApiResponse, Configuration, ExchMsg, ExchangePosgtresErrorHandling}
 import scalacache.modes.scalaFuture.mode
 import org.openhorizon.exchangeapi.table.ExchangePostgresProfile.api._
 
@@ -286,7 +286,8 @@ trait ManagementPolicy extends JacksonSupport with AuthenticationSupport {
       entity(as[PostPutManagementPolicyRequest]) {
         reqBody =>
           logger.debug(s"POST /orgs/${organization}/managementpolicies/${managementPolicy} - ${identity.resource}:${identity.role}(${identity.identifier.getOrElse("")})(${identity.owner.getOrElse("")})")
-          validateWithMsg(reqBody.getAnyProblem) {
+          validateWithMsg(if (ApiUtils.containsSpecialCharacters(managementPolicy)) Some(ExchMsg.translate("invalid.input.message", managementPolicy))
+                      else reqBody.getAnyProblem) {
             
             val INSTANT: Instant = Instant.now()
             
@@ -415,7 +416,8 @@ trait ManagementPolicy extends JacksonSupport with AuthenticationSupport {
       entity(as[PostPutManagementPolicyRequest]) {
         reqBody =>
           Future { logger.debug(s"PUT /orgs/${organization}/managementpolicies/${managementPolicy} - ${identity.resource}:${identity.role}(${identity.identifier.getOrElse("")})(${identity.owner.getOrElse("")})") }
-          validateWithMsg(reqBody.getAnyProblem) {
+          validateWithMsg(if (ApiUtils.containsSpecialCharacters(managementPolicy)) Some(ExchMsg.translate("invalid.input.message", managementPolicy))
+                      else reqBody.getAnyProblem) {
             
             val INSTANT: Instant = Instant.now()
             

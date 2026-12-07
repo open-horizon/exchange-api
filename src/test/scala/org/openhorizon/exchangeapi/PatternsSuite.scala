@@ -951,7 +951,51 @@ class PatternsSuite extends AnyFunSuite with BeforeAndAfterAll {
     info("code: "+response.code+", response.body: "+response.body)
     assert(response.code === StatusCodes.BadRequest.intValue)
   }
-  
+ 
+ /** Doug ------  **/
+
+  test("POST /orgs/"+orgid+"/patterns/test%pattern - add test%pattern -- test with % character) {
+    val input = PostPutPatternRequest(pattern4, None, Some(false),
+      List( PServices(svcurl, orgid, svcarch, Some(true), List(PServiceVersions(svcversion, None, None, None, None)), None, None )),
+      None, None, None
+    )
+    val response = Http(URL+"/patterns/test%pattern").postData(write(input)).method("post").headers(CONTENT).headers(ACCEPT).headers(USER2AUTH).asString
+    info("code: "+response.code+", response.body: "+response.body)
+    assert(response.code === StatusCodes.BadRequest.intValue)
+  }
+
+  test("POST /orgs/"+orgid+"/patterns/test^pattern - add test^pattern -- test with ^ character) {
+    val input = PostPutPatternRequest(pattern4, None, Some(false),
+      List( PServices(svcurl, orgid, svcarch, Some(true), List(PServiceVersions(svcversion, None, None, None, None)), None, None )),
+      None, None, None
+    )
+    val response = Http(URL+"/patterns/test^pattern").postData(write(input)).method("post").headers(CONTENT).headers(ACCEPT).headers(USER2AUTH).asString
+    info("code: "+response.code+", response.body: "+response.body)
+    assert(response.code === StatusCodes.BadRequest.intValue)
+  }
+
+  test("POST /orgs/"+orgid+"/patterns/test&pattern - add test&pattern -- test with & character) {
+    val input = PostPutPatternRequest(pattern4, None, Some(false),
+      List( PServices(svcurl, orgid, svcarch, Some(true), List(PServiceVersions(svcversion, None, None, None, None)), None, None )),
+      None, None, None
+    )
+    val response = Http(URL+"/patterns/test&pattern").postData(write(input)).method("post").headers(CONTENT).headers(ACCEPT).headers(USER2AUTH).asString
+    info("code: "+response.code+", response.body: "+response.body)
+    assert(response.code === StatusCodes.BadRequest.intValue)
+  }
+
+  test("POST /orgs/"+orgid+"/patterns/test*pattern - add test*pattern -- test with * character) {
+    val input = PostPutPatternRequest(pattern4, None, Some(false),
+      List( PServices(svcurl, orgid, svcarch, Some(true), List(PServiceVersions(svcversion, None, None, None, None)), None, None )),
+      None, None, None
+    )
+    val response = Http(URL+"/patterns/test*pattern").postData(write(input)).method("post").headers(CONTENT).headers(ACCEPT).headers(USER2AUTH).asString
+    info("code: "+response.code+", response.body: "+response.body)
+    assert(response.code === StatusCodes.BadRequest.intValue)
+  }
+
+ /** Doug ------  **/
+
   test("PATCH /orgs/"+orgid+"/patterns/" +pattern+ "- secretBinding field") {
     var jsonInput = """{"secretBinding": [{ "serviceOrgid":"PatternuiteTests","serviceUrl":"ibm.netspeed","serviceVersionRange": "x.y.z", "secrets": [{"secret1": "vaultsecret1"},{"secret2": "vaultsecret2"}]}]}"""
     val response = Http(URL+"/patterns/"+ pattern).postData(jsonInput).method("patch").headers(CONTENT).headers(ACCEPT).headers(USERAUTH).asString

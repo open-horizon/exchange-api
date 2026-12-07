@@ -954,7 +954,7 @@ class PatternsSuite extends AnyFunSuite with BeforeAndAfterAll {
  
  /** Doug ------  **/
 
-  test("POST /orgs/"+orgid+"/patterns/test%pattern - add test%pattern -- test with % character) {
+  test("POST /orgs/"+orgid+"/patterns/test%pattern - add test%pattern -- test with % character") {
     val input = PostPutPatternRequest(pattern4, None, Some(false),
       List( PServices(svcurl, orgid, svcarch, Some(true), List(PServiceVersions(svcversion, None, None, None, None)), None, None )),
       None, None, None
@@ -964,7 +964,7 @@ class PatternsSuite extends AnyFunSuite with BeforeAndAfterAll {
     assert(response.code === StatusCodes.BadRequest.intValue)
   }
 
-  test("POST /orgs/"+orgid+"/patterns/test^pattern - add test^pattern -- test with ^ character) {
+  test("POST /orgs/"+orgid+"/patterns/test^pattern - add test^pattern -- test with ^ character") {
     val input = PostPutPatternRequest(pattern4, None, Some(false),
       List( PServices(svcurl, orgid, svcarch, Some(true), List(PServiceVersions(svcversion, None, None, None, None)), None, None )),
       None, None, None
@@ -974,7 +974,7 @@ class PatternsSuite extends AnyFunSuite with BeforeAndAfterAll {
     assert(response.code === StatusCodes.BadRequest.intValue)
   }
 
-  test("POST /orgs/"+orgid+"/patterns/test&pattern - add test&pattern -- test with & character) {
+  test("POST /orgs/"+orgid+"/patterns/test&pattern - add test&pattern -- test with & character") {
     val input = PostPutPatternRequest(pattern4, None, Some(false),
       List( PServices(svcurl, orgid, svcarch, Some(true), List(PServiceVersions(svcversion, None, None, None, None)), None, None )),
       None, None, None
@@ -984,7 +984,7 @@ class PatternsSuite extends AnyFunSuite with BeforeAndAfterAll {
     assert(response.code === StatusCodes.BadRequest.intValue)
   }
 
-  test("POST /orgs/"+orgid+"/patterns/test*pattern - add test*pattern -- test with * character) {
+  test("POST /orgs/"+orgid+"/patterns/test*pattern - add test*pattern -- test with * character") {
     val input = PostPutPatternRequest(pattern4, None, Some(false),
       List( PServices(svcurl, orgid, svcarch, Some(true), List(PServiceVersions(svcversion, None, None, None, None)), None, None )),
       None, None, None

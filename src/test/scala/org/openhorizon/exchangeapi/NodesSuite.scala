@@ -3525,7 +3525,7 @@ class NodesSuite extends AnyFunSuite with BeforeAndAfterAll {
     assert(!parsedBody.exchangeVersion.isEmpty)
   }
 
-  test("PUT /orgs/" + orgid + "/nodes/test?node - add test?node node -- test with ? character") {  {
+  test("PUT /orgs/" + orgid + "/nodes/test?node - add test?node node -- test with ? character") {
     val input = PutNodesRequest(Option(nodeToken), "test?node", None, Option(""), None, None, None, None, Option(nodePubKey), Some("amd64"), None)
     val response = Http(urlRoot+"/v1/orgs/"+orgid + "/nodes/test%3Fnode").postData(write(input)).method("PUT").headers(CONTENT).headers(ACCEPT).headers(USERAUTH).asString
     info("code: " + response.code)
@@ -3533,7 +3533,7 @@ class NodesSuite extends AnyFunSuite with BeforeAndAfterAll {
     assert(response.code === StatusCodes.BadRequest.intValue)
   }
 
-  test("PUT /orgs/" + orgid + "/nodes/test:node - add test:node node -- test with : character") {  {
+  test("PUT /orgs/" + orgid + "/nodes/test:node - add test:node node -- test with : character") {
     val input = PutNodesRequest(Option(nodeToken), "test:node", None, Option(""), None, None, None, None, Option(nodePubKey), Some("amd64"), None)
     val response = Http(urlRoot+"/v1/orgs/"+orgid + "/nodes/test:node").postData(write(input)).method("PUT").headers(CONTENT).headers(ACCEPT).headers(USERAUTH).asString
     info("code: " + response.code)
@@ -3541,7 +3541,7 @@ class NodesSuite extends AnyFunSuite with BeforeAndAfterAll {
     assert(response.code === StatusCodes.BadRequest.intValue)
   }
 
-  test("PUT /orgs/" + orgid + "/nodes/test;node - add test;node node -- test with ; character") {  {
+  test("PUT /orgs/" + orgid + "/nodes/test;node - add test;node node -- test with ; character") {
     val input = PutNodesRequest(Option(nodeToken), "test;node", None, Option(""), None, None, None, None, Option(nodePubKey), Some("amd64"), None)
     val response = Http(urlRoot+"/v1/orgs/"+orgid + "/nodes/test;node").postData(write(input)).method("PUT").headers(CONTENT).headers(ACCEPT).headers(USERAUTH).asString
     info("code: " + response.code)
@@ -3549,7 +3549,7 @@ class NodesSuite extends AnyFunSuite with BeforeAndAfterAll {
     assert(response.code === StatusCodes.BadRequest.intValue)
   }
 
-  test("PUT /orgs/" + orgid + "/nodes/test,node - add test,node node -- test with , character") {  {
+  test("PUT /orgs/" + orgid + "/nodes/test,node - add test,node node -- test with , character") {
     val input = PutNodesRequest(Option(nodeToken), "test,node", None, Option(""), None, None, None, None, Option(nodePubKey), Some("amd64"), None)
     val response = Http(urlRoot+"/v1/orgs/"+orgid + "/nodes/test,node").postData(write(input)).method("PUT").headers(CONTENT).headers(ACCEPT).headers(USERAUTH).asString
     info("code: " + response.code)
@@ -3557,7 +3557,7 @@ class NodesSuite extends AnyFunSuite with BeforeAndAfterAll {
     assert(response.code === StatusCodes.BadRequest.intValue)
   }
 
-  test("PUT /orgs/" + orgid + "/nodes/test'node - add test'node node -- test with ' character") {  {
+  test("PUT /orgs/" + orgid + "/nodes/test'node - add test'node node -- test with ' character") {
     val input = PutNodesRequest(Option(nodeToken), "test'node", None, Option(""), None, None, None, None, Option(nodePubKey), Some("amd64"), None)
     val response = Http(urlRoot+"/v1/orgs/"+orgid + "/nodes/test'node").postData(write(input)).method("PUT").headers(CONTENT).headers(ACCEPT).headers(USERAUTH).asString
     info("code: " + response.code)
@@ -3565,7 +3565,7 @@ class NodesSuite extends AnyFunSuite with BeforeAndAfterAll {
     assert(response.code === StatusCodes.BadRequest.intValue)
   }
 
-  test("PUT /orgs/" + orgid + "/nodes/test\"node - add test\"node node -- test with \" character") {  {
+  test("PUT /orgs/" + orgid + "/nodes/test\"node - add test\"node node -- test with \" character") {
     val input = PutNodesRequest(Option(nodeToken), "test\"node", None, Option(""), None, None, None, None, Option(nodePubKey), Some("amd64"), None)
     val response = Http(urlRoot+"/v1/orgs/"+orgid + "/nodes/test\"node").postData(write(input)).method("PUT").headers(CONTENT).headers(ACCEPT).headers(USERAUTH).asString
     info("code: " + response.code)

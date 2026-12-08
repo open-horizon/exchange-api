@@ -24,7 +24,7 @@ import org.openhorizon.exchangeapi.table.service.key.ServiceKeysTQ
 import org.openhorizon.exchangeapi.table.service.policy.{ServicePolicy, ServicePolicyTQ}
 import org.openhorizon.exchangeapi.table.service.{Service, ServiceRef, ServicesTQ}
 import org.openhorizon.exchangeapi.table.user.UsersTQ
-import org.openhorizon.exchangeapi.utility.{ApiRespType, ApiResponse, ApiTime, Configuration, ExchMsg, ExchangePosgtresErrorHandling, HttpCode, Version, VersionRange}
+import org.openhorizon.exchangeapi.utility.{ApiRespType, ApiResponse, ApiTime, ApiUtils, Configuration, ExchMsg, ExchangePosgtresErrorHandling, HttpCode, Version, VersionRange}
 import scalacache.modes.scalaFuture.mode
 import slick.jdbc
 import org.openhorizon.exchangeapi.table.ExchangePostgresProfile.api._
@@ -330,7 +330,9 @@ trait Services extends JacksonSupport with AuthenticationSupport {
     entity(as[PostPutServiceRequest]) {
       reqBody =>
         Future { logger.debug(s"POST /orgs/$organization/services - ${identity.resource}:${identity.role}(${identity.identifier.getOrElse("")})(${identity.owner.getOrElse("")})") }
-        validateWithMsg(reqBody.getAnyProblem(organization, null)) {
+
+        validateWithMsg(if (ApiUtils.containsSpecialCharacters(reqBody.url)) Some(ExchMsg.translate("invalid.input.message", reqBody.url))
+                      else reqBody.getAnyProblem(organization, null)) {
           
           val INSTANT: Instant = Instant.now()
           

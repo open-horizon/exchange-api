@@ -775,7 +775,14 @@ class BusinessSuite extends AnyFunSuite with BeforeAndAfterAll {
     info("code: "+response.code+", response.body: "+response.body)
     assert(response.code === StatusCodes.Created.intValue)
   }
-  
+ 
+  /*  
+    - Checking for special characters uses a utility method for all resource types. Split up testing for characters amongst the different resource types.
+    - check for ! @ # $ in BusinessSuite.scala
+    - check for % ^ & * in PatternsSuite.scala
+    - check for ( ) + = / \ in ServicesSuite.scala
+    - check for ? : ; , ' " in NodesSuite.scala
+  */
   test("POST /orgs/"+orgid+"/business/policies/bus!pol - add bus!pol Business Policy -- test with ! character") {
     val input = PostPutBusinessPolicyRequest(businessPolicy2, None,
       BService(svcurl2, orgid2, svcarch2, List(BServiceVersions(svcversion2, None, None)), None, None),

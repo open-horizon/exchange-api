@@ -952,8 +952,13 @@ class PatternsSuite extends AnyFunSuite with BeforeAndAfterAll {
     assert(response.code === StatusCodes.BadRequest.intValue)
   }
  
- /** Doug ------  **/
-
+  /*
+    - Checking for special characters uses a utility method for all resource types. Split up testing for characters amongst the different resource types.
+    - check for ! @ # $ in BusinessSuite.scala
+    - check for % ^ & * in PatternsSuite.scala
+    - check for ( ) + = / \ in ServicesSuite.scala
+    - check for ? : ; , ' " in NodesSuite.scala
+  */
   test("POST /orgs/"+orgid+"/patterns/test%pattern - add test%pattern -- test with % character") {
     val input = PostPutPatternRequest(pattern4, None, Some(false),
       List( PServices(svcurl, orgid, svcarch, Some(true), List(PServiceVersions(svcversion, None, None, None, None)), None, None )),

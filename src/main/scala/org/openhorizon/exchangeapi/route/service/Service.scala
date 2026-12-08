@@ -20,7 +20,7 @@ import org.openhorizon.exchangeapi.table.resourcechange.{ResChangeCategory, ResC
 import org.openhorizon.exchangeapi.table.service
 import org.openhorizon.exchangeapi.table.service.{ServiceRef, ServiceRow, Services, ServicesTQ, Service => ServiceTable}
 import org.openhorizon.exchangeapi.table.user.UsersTQ
-import org.openhorizon.exchangeapi.utility.{ApiRespType, ApiResponse, ApiTime, ApiUtils, Configuration, ExchMsg, ExchangePosgtresErrorHandling, HttpCode, Version, VersionRange}
+import org.openhorizon.exchangeapi.utility.{ApiRespType, ApiResponse, ApiTime, Configuration, ExchMsg, ExchangePosgtresErrorHandling, HttpCode, Version, VersionRange}
 import scalacache.modes.scalaFuture.mode
 import org.openhorizon.exchangeapi.table.ExchangePostgresProfile.api._
 import slick.lifted.MappedProjection
@@ -398,8 +398,7 @@ trait Service extends JacksonSupport with AuthenticationSupport {
       entity(as[PostPutServiceRequest]) {
         reqBody =>
           Future { logger.debug(s"PUT /orgs/${organization}/services/${service} - ${identity.resource}:${identity.role}(${identity.identifier.getOrElse("")})(${identity.owner.getOrElse("")})") }
-          validateWithMsg(if (ApiUtils.containsSpecialCharacters(service)) Some(ExchMsg.translate("invalid.input.message", service))
-                      else reqBody.getAnyProblem(organization, resource)) {
+          validateWithMsg(reqBody.getAnyProblem(organization, resource)) {
             
             val INSTANT: Instant = Instant.now()
             
@@ -554,8 +553,7 @@ trait Service extends JacksonSupport with AuthenticationSupport {
         reqBody =>
           Future { logger.debug(s"PATCH /orgs/${organization}/services/${service} - ${identity.resource}:${identity.role}(${identity.identifier.getOrElse("")})(${identity.owner.getOrElse("")})") }
         
-          validateWithMsg(if (ApiUtils.containsSpecialCharacters(service)) Some(ExchMsg.translate("invalid.input.message", service))
-                      else reqBody.getAnyProblem) {
+          validateWithMsg(reqBody.getAnyProblem) {
             
             val INSTANT: Instant = Instant.now()
             

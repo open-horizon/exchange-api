@@ -21,11 +21,19 @@ object ApiUtils {
     Extraction.decompose(src)
   }
 
-  private val SPECIAL_CHARACTERS: Set[Char] = Set('!', '@', '#', '$', '%', '^', '&', '*', '(', ')', '+', '=', '/', '\\', '?', ':', ';', ',', '\'', '\"', '<', '>', '[', ']', '{', '}', '|', '`', '~')
+  private val SPECIAL_CHARACTERS: Set[Char] =   Set('!', '@', '#', '$', '%', '^', '&', '*', '(', ')', '+', '=', '\\', '?', ';', ',', '\'', '\"', '<', '>', '[', ']', '{', '}', '|', '`', '~')
 
-  // Returns true if the input contains any of: ! # ~ ` @ & ^ % * , ?
-  def containsSpecialCharacters(input: String): Boolean =
-    input.exists(SPECIAL_CHARACTERS.contains)
+  // Add 2 extra characters if not for a service
+  def containsSpecialCharacters(input: String): Boolean = {
+    val specials: Set[Char] = SPECIAL_CHARACTERS + '/' + ':'
+    checkCharacters(input, specials)
+  }
+
+  def containsSpecialCharactersService(input: String): Boolean =
+    checkCharacters(input, SPECIAL_CHARACTERS)
+
+  private def checkCharacters(input: String, specialChars: Set[Char]): Boolean =
+    input.exists(specialChars.contains)
 
   // Get the JVM arguments that were passed to it
   def getJvmArgs: util.List[String] = {

@@ -331,7 +331,8 @@ trait Services extends JacksonSupport with AuthenticationSupport {
       reqBody =>
         Future { logger.debug(s"POST /orgs/$organization/services - ${identity.resource}:${identity.role}(${identity.identifier.getOrElse("")})(${identity.owner.getOrElse("")})") }
 
-        validateWithMsg(if (ApiUtils.containsSpecialCharacters(reqBody.url)) Some(ExchMsg.translate("invalid.input.message", reqBody.url))
+        val bad_input_msg = if (reqBody.url == null || reqBody.url == "") "No URL" else reqBody.url
+        validateWithMsg(if (reqBody.url == null || reqBody.url == "" || ApiUtils.containsSpecialCharactersService(reqBody.url)) Some(ExchMsg.translate("invalid.input.message", bad_input_msg))
                       else reqBody.getAnyProblem(organization, null)) {
           
           val INSTANT: Instant = Instant.now()

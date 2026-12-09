@@ -24,7 +24,7 @@ import org.openhorizon.exchangeapi.table.node.agreement.NodeAgreementsTQ
 import org.openhorizon.exchangeapi.table.node.{NodeType, NodesTQ}
 import org.openhorizon.exchangeapi.table.resourcechange.{ResChangeCategory, ResChangeOperation, ResChangeResource, ResourceChange}
 import org.openhorizon.exchangeapi.table.user.UsersTQ
-import org.openhorizon.exchangeapi.utility.{ApiRespType, ApiResponse, ApiTime, Configuration, ExchMsg, ExchangePosgtresErrorHandling, HttpCode, Nth, Version}
+import org.openhorizon.exchangeapi.utility.{ApiRespType, ApiResponse, ApiTime, ApiUtils, Configuration, ExchMsg, ExchangePosgtresErrorHandling, HttpCode, Nth, Version}
 import scalacache.modes.scalaFuture.mode
 import org.openhorizon.exchangeapi.table.ExchangePostgresProfile.api._
 
@@ -365,7 +365,8 @@ trait DeploymentPolicy extends JacksonSupport with AuthenticationSupport {
           Future { logger.debug(s"PATCH /orgs/$organization/deployment/policies/$deploymentPolicy - ${identity.resource}:${identity.role}(${identity.identifier.getOrElse("")})(${identity.owner.getOrElse("")})") }
           Future { logger.debug(s"PATCH /orgs/$organization/deployment/policies/$deploymentPolicy - ${identity.resource}:${identity.role}(${identity.identifier.getOrElse("")})(${identity.owner.getOrElse("")}) - \nRequest ${writePretty(reqBody)}") }
           
-          validateWithMsg(reqBody.getAnyProblem) {
+          validateWithMsg(if (ApiUtils.containsSpecialCharacters(deploymentPolicy)) Some(ExchMsg.translate("invalid.input.message", deploymentPolicy))
+                      else reqBody.getAnyProblem) {
             
             val INSTANT: Instant = Instant.now()
             
@@ -559,8 +560,10 @@ trait DeploymentPolicy extends JacksonSupport with AuthenticationSupport {
           implicit val formats: Formats = DefaultFormats
           Future { logger.debug(s"POST /orgs/${organization}/deployment/policies/${deploymentPolicy} - ${identity.resource}:${identity.role}(${identity.identifier.getOrElse("")})(${identity.owner.getOrElse("")})") }
           Future { logger.debug(s"POST /orgs/${organization}/deployment/policies/${deploymentPolicy} - ${identity.resource}:${identity.role}(${identity.identifier.getOrElse("")})(${identity.owner.getOrElse("")}) - \nRequest: ${writePretty(reqBody)}") }
-      
-      validateWithMsg(reqBody.getAnyProblem) {
+
+
+      validateWithMsg(if (ApiUtils.containsSpecialCharacters(deploymentPolicy)) Some(ExchMsg.translate("invalid.input.message", deploymentPolicy))
+                      else reqBody.getAnyProblem) {
         
         val INSTANT: Instant = Instant.now()
         
@@ -733,7 +736,8 @@ trait DeploymentPolicy extends JacksonSupport with AuthenticationSupport {
           Future { logger.debug(s"PUT /orgs/${organization}/deployment/policies/${deploymentPolicy} - ${identity.resource}:${identity.role}(${identity.identifier.getOrElse("")})(${identity.owner.getOrElse("")})") }
           Future { logger.debug(s"PUT /orgs/${organization}/deployment/policies/${deploymentPolicy} - ${identity.resource}:${identity.role}(${identity.identifier.getOrElse("")})(${identity.owner.getOrElse("")}) - \nRequest ${writePretty(reqBody)}") }
           
-          validateWithMsg(reqBody.getAnyProblem) {
+          validateWithMsg(if (ApiUtils.containsSpecialCharacters(deploymentPolicy)) Some(ExchMsg.translate("invalid.input.message", deploymentPolicy))
+                      else reqBody.getAnyProblem) {
             
             val INSTANT: Instant = Instant.now()
             

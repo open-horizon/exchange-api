@@ -3524,6 +3524,63 @@ class NodesSuite extends AnyFunSuite with BeforeAndAfterAll {
     assert(parsedBody.changes.isEmpty)
     assert(!parsedBody.exchangeVersion.isEmpty)
   }
+
+  /*
+    - Checking for special characters uses a utility method for all resource types. Split up testing for characters amongst the different resource types.
+    - check for ! @ # $ < > [ ] in BusinessSuite.scala
+    - check for % ^ & * { } | ` ~ in PatternsSuite.scala
+    - check for ( ) + = \ in ServicesSuite.scala
+    - check for ? : ; , ' " in NodesSuite.scala
+  */
+
+  test("PUT /orgs/" + orgid + "/nodes/test?node - add test?node node -- test with ? character") {
+    val input = PutNodesRequest(Option(nodeToken), "test?node", None, Option(""), None, None, None, None, Option(nodePubKey), Some("amd64"), None)
+    val response = Http(urlRoot+"/v1/orgs/"+orgid + "/nodes/test%3Fnode").postData(write(input)).method("PUT").headers(CONTENT).headers(ACCEPT).headers(USERAUTH).asString
+    info("code: " + response.code)
+    info("body: " + response.body)
+    assert(response.code === StatusCodes.BadRequest.intValue)
+  }
+
+  test("PUT /orgs/" + orgid + "/nodes/test:node - add test:node node -- test with : character") {
+    val input = PutNodesRequest(Option(nodeToken), "test:node", None, Option(""), None, None, None, None, Option(nodePubKey), Some("amd64"), None)
+    val response = Http(urlRoot+"/v1/orgs/"+orgid + "/nodes/test:node").postData(write(input)).method("PUT").headers(CONTENT).headers(ACCEPT).headers(USERAUTH).asString
+    info("code: " + response.code)
+    info("body: " + response.body)
+    assert(response.code === StatusCodes.BadRequest.intValue)
+  }
+
+  test("PUT /orgs/" + orgid + "/nodes/test;node - add test;node node -- test with ; character") {
+    val input = PutNodesRequest(Option(nodeToken), "test;node", None, Option(""), None, None, None, None, Option(nodePubKey), Some("amd64"), None)
+    val response = Http(urlRoot+"/v1/orgs/"+orgid + "/nodes/test;node").postData(write(input)).method("PUT").headers(CONTENT).headers(ACCEPT).headers(USERAUTH).asString
+    info("code: " + response.code)
+    info("body: " + response.body)
+    assert(response.code === StatusCodes.BadRequest.intValue)
+  }
+
+  test("PUT /orgs/" + orgid + "/nodes/test,node - add test,node node -- test with , character") {
+    val input = PutNodesRequest(Option(nodeToken), "test,node", None, Option(""), None, None, None, None, Option(nodePubKey), Some("amd64"), None)
+    val response = Http(urlRoot+"/v1/orgs/"+orgid + "/nodes/test,node").postData(write(input)).method("PUT").headers(CONTENT).headers(ACCEPT).headers(USERAUTH).asString
+    info("code: " + response.code)
+    info("body: " + response.body)
+    assert(response.code === StatusCodes.BadRequest.intValue)
+  }
+
+  test("PUT /orgs/" + orgid + "/nodes/test'node - add test'node node -- test with ' character") {
+    val input = PutNodesRequest(Option(nodeToken), "test'node", None, Option(""), None, None, None, None, Option(nodePubKey), Some("amd64"), None)
+    val response = Http(urlRoot+"/v1/orgs/"+orgid + "/nodes/test'node").postData(write(input)).method("PUT").headers(CONTENT).headers(ACCEPT).headers(USERAUTH).asString
+    info("code: " + response.code)
+    info("body: " + response.body)
+    assert(response.code === StatusCodes.BadRequest.intValue)
+  }
+
+  test("PUT /orgs/" + orgid + "/nodes/test\"node - add test\"node node -- test with \" character") {
+    val input = PutNodesRequest(Option(nodeToken), "test\"node", None, Option(""), None, None, None, None, Option(nodePubKey), Some("amd64"), None)
+    val response = Http(urlRoot+"/v1/orgs/"+orgid + "/nodes/test\"node").postData(write(input)).method("PUT").headers(CONTENT).headers(ACCEPT).headers(USERAUTH).asString
+    info("code: " + response.code)
+    info("body: " + response.body)
+    assert(response.code === StatusCodes.BadRequest.intValue)
+  }
+
   //~~~~~ Break down ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
   /*
     test("Cleanup - DELETE everything") {

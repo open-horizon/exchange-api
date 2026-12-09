@@ -27,7 +27,7 @@ import org.openhorizon.exchangeapi.table.organization.{OrgLimits, OrgsTQ}
 import org.openhorizon.exchangeapi.table.{node, resourcechange}
 import org.openhorizon.exchangeapi.table.resourcechange.{ResChangeCategory, ResChangeOperation, ResChangeResource, ResourceChange, ResourceChangeRow, ResourceChangesTQ}
 import org.openhorizon.exchangeapi.table.service.{SearchServiceKey, SearchServiceTQ, ServicesTQ}
-import org.openhorizon.exchangeapi.utility.{ApiRespType, ApiResponse, ApiTime, Configuration, ExchMsg, ExchangePosgtresErrorHandling, HttpCode, Nth, StrConstants, VersionRange}
+import org.openhorizon.exchangeapi.utility.{ApiRespType, ApiResponse, ApiTime, ApiUtils, Configuration, ExchMsg, ExchangePosgtresErrorHandling, HttpCode, Nth, StrConstants, VersionRange}
 import org.openhorizon.exchangeapi.{ExchangeApiApp, table}
 import org.openhorizon.exchangeapi.table.user.UsersTQ
 import slick.dbio.DBIO
@@ -70,7 +70,7 @@ trait Node extends JacksonSupport with AuthenticationSupport {
                  @Parameter(hidden = true) resource: String): Route =
     delete {
       logger.debug(s"DELETE /orgs/$organization/nodes/$node - ${identity.resource}:${identity.role}(${identity.identifier.getOrElse("")})(${identity.owner.getOrElse("")})")
-      
+
       validateWithMsg(None) {
         val modified_at: Instant = ApiTime.nowUTCTimestamp
         
@@ -887,7 +887,11 @@ trait Node extends JacksonSupport with AuthenticationSupport {
               * Once this public key is set, it should not be replaced. This will break the workload and services
               * running on the Node. The Node is allowed to change its own public key.
               */
-            validateWithMsg(if ((identity.isOrgAdmin || identity.isStandardUser) &&
+            validateWithMsg(if (ApiUtils.containsSpecialCharacters(node)) 
+                            Some(ExchMsg.translate("invalid.input.message", node))
+                          else
+                            None) {
+             validateWithMsg(if ((identity.isOrgAdmin || identity.isStandardUser) &&
                                 organization != identity.organization)
                               Option(ExchMsg.translate("bad.input"))
                             else if (!NodeType.containsString(reqBody.nodeType.getOrElse(NodeType.DEVICE.toString)))
@@ -1415,7 +1419,8 @@ trait Node extends JacksonSupport with AuthenticationSupport {
                 })
               })
             }
-        }
+          }
+      }
       }
       }
     }

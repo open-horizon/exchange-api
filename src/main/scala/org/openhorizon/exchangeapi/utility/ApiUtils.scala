@@ -21,6 +21,20 @@ object ApiUtils {
     Extraction.decompose(src)
   }
 
+  private val SPECIAL_CHARACTERS: Set[Char] =   Set('!', '@', '#', '$', '%', '^', '&', '*', '(', ')', '+', '=', '\\', '?', ';', ',', '\'', '\"', '<', '>', '[', ']', '{', '}', '|', '`', '~')
+
+  // Add extra characters if not for a service
+  def containsSpecialCharacters(input: String): Boolean = {
+    val specialChars: Set[Char] = SPECIAL_CHARACTERS + ':'
+    checkCharacters(input, specialChars)
+  }
+
+  def containsSpecialCharactersService(input: String): Boolean =
+    checkCharacters(input, SPECIAL_CHARACTERS)
+
+  private def checkCharacters(input: String, specialChars: Set[Char]): Boolean =
+    input.exists(specialChars.contains)
+
   // Get the JVM arguments that were passed to it
   def getJvmArgs: util.List[String] = {
     val runtimeMXBean: RuntimeMXBean = ManagementFactory.getRuntimeMXBean

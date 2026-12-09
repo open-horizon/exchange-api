@@ -23,10 +23,10 @@ object ApiUtils {
 
   private val SPECIAL_CHARACTERS: Set[Char] =   Set('!', '@', '#', '$', '%', '^', '&', '*', '(', ')', '+', '=', '\\', '?', ';', ',', '\'', '\"', '<', '>', '[', ']', '{', '}', '|', '`', '~')
 
-  // Add 2 extra characters if not for a service
+  // Add extra characters if not for a service
   def containsSpecialCharacters(input: String): Boolean = {
-    val specials: Set[Char] = SPECIAL_CHARACTERS + '/' + ':'
-    checkCharacters(input, specials)
+    val specialChars: Set[Char] = SPECIAL_CHARACTERS + ':'
+    checkCharacters(input, specialChars)
   }
 
   def containsSpecialCharactersService(input: String): Boolean =

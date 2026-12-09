@@ -20,7 +20,7 @@ import org.openhorizon.exchangeapi.table.node.group.{NodeGroupRow, NodeGroupTQ}
 import org.openhorizon.exchangeapi.table.node.group.assignment.{NodeGroupAssignment, NodeGroupAssignmentRow, NodeGroupAssignmentTQ, PostPutNodeGroupsRequest}
 import org.openhorizon.exchangeapi.table.node.{NodeRow, Nodes, NodesTQ}
 import org.openhorizon.exchangeapi.table.resourcechange.{ResChangeCategory, ResChangeOperation, ResChangeResource, ResourceChangeRow, ResourceChangesTQ}
-import org.openhorizon.exchangeapi.utility.{ApiRespType, ApiResponse, ApiTime, ExchMsg}
+import org.openhorizon.exchangeapi.utility.{ApiRespType, ApiResponse, ApiTime, ApiUtils, ExchMsg}
 import org.openhorizon.exchangeapi.{ExchangeApiApp, auth}
 import org.postgresql.util.PSQLException
 import scalacache.modes.scalaFuture.mode
@@ -306,7 +306,8 @@ trait NodeGroup extends JacksonSupport with AuthenticationSupport {
       entity(as[PutNodeGroupsRequest]) {
         reqBody =>
           Future { logger.debug(s"PUT /orgs/$organization/users/$highAvailabilityGroup - ${identity.resource}:${identity.role}(${identity.identifier.getOrElse("")})(${identity.owner.getOrElse("")})") }
-            validateWithMsg(reqBody.getAnyProblem) {
+            validateWithMsg(if (ApiUtils.containsSpecialCharacters(highAvailabilityGroup)) Some(ExchMsg.translate("invalid.input.message", highAvailabilityGroup))
+                      else reqBody.getAnyProblem) {
               complete({
                 val changeTimestamp: Instant = ApiTime.nowUTCTimestamp
                 val members: Option[Seq[String]] =
@@ -534,7 +535,8 @@ trait NodeGroup extends JacksonSupport with AuthenticationSupport {
       entity(as[PostPutNodeGroupsRequest]) {
         reqBody =>
           logger.debug(s"POST /orgs/$organization/hagroups/$highAvailabilityGroup - ${identity.resource}:${identity.role}(${identity.identifier.getOrElse("")})(${identity.owner.getOrElse("")})")
-          validateWithMsg(reqBody.getAnyProblem) {
+          validateWithMsg(if (ApiUtils.containsSpecialCharacters(highAvailabilityGroup)) Some(ExchMsg.translate("invalid.input.message", highAvailabilityGroup))
+                      else reqBody.getAnyProblem) {
             complete({
               val admin: Boolean = (identity.isOrgAdmin || identity.isSuperUser)
               val changeTimestamp: Instant = ApiTime.nowUTCTimestamp
